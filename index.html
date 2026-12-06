@@ -27,6 +27,8 @@
 <link rel="preload" as="image" href="opening/envelope-closed.webp">
 <link rel="preload" as="image" href="opening/envelope-flap.webp">
 <link rel="preload" as="image" href="opening/envelope-bottom.webp">
+<link rel="preload" as="image" href="opening/bow-poster.jpg">
+<link rel="preload" as="image" href="opening/bow-last.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Bodoni+Moda:ital,wght@1,400;1,500&family=Italiana&family=Lora:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
@@ -73,18 +75,39 @@ a{color:inherit;text-decoration:none}
 @keyframes drift{0%{top:-5%;transform:translateX(0) rotate(0deg)}100%{top:105%;transform:translateX(-45px) rotate(360deg)}}
 @keyframes fadeIn{to{opacity:1}}
 
-/* ============ OPENING — burgundy envelope + gold wax seal; it parts straight onto the invitation ============ */
+/* ============ OPENING — burgundy envelope + gold wax seal → burgundy satin ribbon unties → the satin parts onto the invitation ============ */
 body.no-scroll{overflow:hidden;height:100svh}
 .welcome{position:fixed;inset:0;z-index:1000;background-color:#3C0B15;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .35s ease}
-.welcome.is-unsealing{background-color:transparent;cursor:default}
+.welcome.is-unsealing{cursor:default}
+.welcome.is-parting{background-color:transparent}
 .welcome.is-gone{visibility:hidden;pointer-events:none}
 .welcome__stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100svh * 9 / 16));height:max(100svh,calc(100vw * 16 / 9));transform:translate(-50%,-50%);perspective:1800px}
 @media (min-width:760px){
-  .welcome::before{content:"";position:absolute;inset:-40px;background:url("opening/envelope-closed.webp") center/cover;filter:blur(28px) brightness(.78);opacity:.9;transition:opacity 1.8s cubic-bezier(.22,.61,.36,1) .5s}
+  .welcome::before,.welcome::after{content:"";position:absolute;inset:-40px;background:url("opening/envelope-closed.webp") center/cover;filter:blur(28px) brightness(.78);opacity:.9;transition:opacity 1.8s cubic-bezier(.22,.61,.36,1) .5s}
+  .welcome::after{background-image:url("opening/bow-poster.jpg");opacity:0}
   .welcome.is-unsealing::before{opacity:0}
-  .welcome__stage{z-index:1;width:calc(100svh * 9 / 16);height:100svh;box-shadow:0 0 90px rgba(10,0,3,.6);transition:box-shadow 1.4s ease .5s}
-  .welcome.is-unsealing .welcome__stage{box-shadow:0 0 90px rgba(10,0,3,0)}
+  .welcome.is-unsealing::after{opacity:.9}
+  .welcome.is-parting::after{opacity:0;transition:opacity 1.2s ease}
+  .welcome__stage{z-index:1;width:calc(100svh * 9 / 16);height:100svh;box-shadow:0 0 90px rgba(10,0,3,.6);transition:box-shadow 1.2s ease}
+  .welcome.is-parting .welcome__stage{box-shadow:0 0 90px rgba(10,0,3,0)}
 }
+.welcome__bow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#3C0B15}
+/* the satin parts at the knot: two halves of the video's last frame slide apart onto the page */
+.satin{position:absolute;inset:0;visibility:hidden;pointer-events:none;transform-style:preserve-3d}
+.satin__l,.satin__r{position:absolute;top:0;bottom:0;width:50%;background:url("opening/bow-last.jpg") no-repeat;background-size:200% 100%;will-change:transform,opacity}
+.welcome.no-video .satin__l,.welcome.no-video .satin__r{background-image:url("opening/bow-poster.jpg")}
+.satin__l{left:0;background-position:0 0;transform-origin:0 50%}
+.satin__r{right:0;background-position:100% 0;transform-origin:100% 50%}
+.satin__l::after,.satin__r::after{content:"";position:absolute;top:0;bottom:0;width:26px;opacity:0;transition:opacity .5s ease .15s}
+.satin__l::after{right:0;background:linear-gradient(90deg,rgba(255,205,195,0),rgba(255,205,195,.16) 65%,rgba(18,0,5,.55))}
+.satin__r::after{left:0;background:linear-gradient(270deg,rgba(255,205,195,0),rgba(255,205,195,.16) 65%,rgba(18,0,5,.55))}
+.welcome.is-parting .satin{visibility:visible}
+.welcome.is-parting .welcome__bow{visibility:hidden}
+.welcome.is-parting .satin__l::after,.welcome.is-parting .satin__r::after{opacity:1}
+.welcome.is-parting .satin__l{animation:satinL 2s cubic-bezier(.62,0,.28,1) forwards}
+.welcome.is-parting .satin__r{animation:satinR 2s cubic-bezier(.62,0,.28,1) forwards}
+@keyframes satinL{0%{transform:none;box-shadow:0 0 0 rgba(10,0,3,0)}20%{box-shadow:16px 0 34px rgba(10,0,3,.6)}70%{opacity:1}100%{transform:translateX(-102%) rotateY(16deg);opacity:0;box-shadow:16px 0 34px rgba(10,0,3,.6)}}
+@keyframes satinR{0%{transform:none;box-shadow:0 0 0 rgba(10,0,3,0)}20%{box-shadow:-16px 0 34px rgba(10,0,3,.6)}70%{opacity:1}100%{transform:translateX(102%) rotateY(-16deg);opacity:0;box-shadow:-16px 0 34px rgba(10,0,3,.6)}}
 .env{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
 .env__bottom,.env__flap,.env__closed{position:absolute;inset:0}
 .env__closed{background:url("opening/envelope-closed.webp") center/cover no-repeat;transition:opacity .3s ease}
@@ -105,7 +128,7 @@ body.no-scroll{overflow:hidden;height:100svh}
 
 /* first page rises in while the envelope parts */
 .invite .rise{opacity:0;transform:translateY(16px)}
-body.is-revealing .invite .rise{animation:riseIn 1.3s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(var(--d,0s) + .85s)}
+body.is-revealing .invite .rise{animation:riseIn 1.4s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(var(--d,0s) + .55s)}
 @keyframes riseIn{to{opacity:1;transform:none}}
 
 /* STICKY BADGE */
@@ -128,16 +151,19 @@ body.is-revealing .invite .rise{animation:riseIn 1.3s cubic-bezier(.22,.61,.36,1
 @keyframes cueBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
 
 /* INVITE */
-.invite{background:var(--ivory);padding:56px 28px;position:relative;text-align:center;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.invite-top{display:flex;flex-direction:column;align-items:center;margin-bottom:22px;pointer-events:none}
+.invite{background:var(--ivory);padding:64px 28px 104px;position:relative;text-align:center;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.invite-top{display:flex;flex-direction:column;align-items:center;margin-bottom:clamp(30px,6svh,56px);pointer-events:none}
 .bismillah{font-family:'Scheherazade New',serif;direction:rtl;font-weight:400;font-size:clamp(19px,5.2vw,24px);line-height:1.5;color:var(--rose-deep)}
 .invite-bis-tr{font-style:italic;font-size:12px;color:var(--muted);margin-top:10px}
-.invite-top .orn{margin-top:10px;opacity:.9}
-.invite-eyebrow{font-family:'Cinzel',serif;letter-spacing:.42em;font-size:8.5px;color:var(--rose-deep);display:block;margin:0 0 6px;padding-left:.42em}
-.invite-names{font-family:'Italiana',serif;font-weight:400;font-size:clamp(44px,12.4vw,76px);line-height:1.1;color:var(--ink);margin:14px 0 18px;white-space:nowrap}
-.invite-date{display:inline-flex;align-items:center;gap:14px;font-family:'Cinzel',serif;font-weight:500;font-size:12px;letter-spacing:.32em;color:#EED3AA;margin:0 0 24px;padding-left:.32em}
+.invite-top .orn{margin-top:18px;opacity:.9}
+.invite-eyebrow{font-family:'Cinzel',serif;letter-spacing:.42em;font-size:9px;color:var(--rose-deep);display:block;margin:0;padding-left:.42em}
+.invite-names{font-family:'Italiana',serif;font-weight:400;font-size:clamp(58px,16.5vw,104px);line-height:.98;color:var(--ink);margin:clamp(18px,3.4svh,30px) 0 clamp(22px,4svh,36px);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.invite-date{display:inline-flex;align-items:center;gap:14px;font-family:'Cinzel',serif;font-weight:500;font-size:13px;letter-spacing:.32em;color:#EED3AA;margin:0 0 12px;padding-left:.32em}
+.invite-place{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink-soft);margin:0}
 .invite-date i{width:4px;height:4px;border-radius:50%;background:var(--rose-deep);display:block}
-.invite-names .amp{color:var(--rose-deep);font-family:'Playfair Display',serif;font-style:italic;font-size:.6em;display:inline-block;vertical-align:middle;margin:0 .3em}
+.invite-names .amp{color:var(--rose-deep);font-family:'Playfair Display',serif;font-style:italic;font-size:.4em;display:block;line-height:1;margin:.12em 0 .1em}
+.message{padding:84px 28px 70px;text-align:center}
+.message .invite-body{margin-bottom:8px}
 .invite-verse{margin:20px auto 16px;max-width:40ch;padding:0 4px}
 .invite-verse .arabic{font-family:'Scheherazade New',serif;font-size:clamp(17px,4.4vw,22px);line-height:1.9;word-spacing:.08em;color:var(--rose-deep);margin-bottom:10px}
 .invite-verse .en{font-style:italic;font-size:15px;color:var(--ink-soft);line-height:1.7}
@@ -252,10 +278,10 @@ body.is-revealing .invite .rise{animation:riseIn 1.3s cubic-bezier(.22,.61,.36,1
 
 /* ============ DEEP MAROON THEME (client: one colour, like the reel) ============ */
 body{background:var(--bg);color:var(--ink)}
-.invite,.families,.details,.venue,.countdown,.dua{background-color:var(--bg);background-image:var(--damask);background-size:120px 160px;position:relative;overflow:hidden}
+.invite,.message,.families,.details,.venue,.countdown,.dua{background-color:var(--bg);background-image:var(--damask);background-size:120px 160px;position:relative;overflow:hidden}
 .details,.venue{background-color:var(--bg-2)}
 .countdown,.dua{background-color:var(--bg-3)}
-.invite>*,.families>*,.details>*,.venue>*,.countdown>*,.dua>*{position:relative;z-index:1}
+.invite>*,.message>*,.families>*,.details>*,.venue>*,.countdown>*,.dua>*{position:relative;z-index:1}
 .sec-sprig{position:absolute;width:min(40vw,200px);height:auto;pointer-events:none;z-index:0;opacity:.9}
 .sec-sprig.tl{top:-4px;left:-4px}
 .sec-sprig.tr{top:-4px;right:-4px;transform:scaleX(-1)}
@@ -286,7 +312,7 @@ body{background:var(--bg);color:var(--ink)}
 ::selection{background:rgba(221,175,163,.35)}
 
 @media(min-width:640px){
-  .invite,.families,.details,.venue,.countdown,.dua{padding-left:44px;padding-right:44px}
+  .invite,.message,.families,.details,.venue,.countdown,.dua{padding-left:44px;padding-right:44px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -360,6 +386,9 @@ body{background:var(--bg);color:var(--ink)}
 <!-- OPENING — tap → the wax-sealed burgundy envelope parts straight onto the invitation -->
 <section id="welcome" class="welcome" aria-label="Open the invitation">
   <div class="welcome__stage">
+    <!-- burgundy satin ribbon: still for 1.4 s, then it unties (3 s) -->
+    <video id="bowVideo" class="welcome__bow" src="opening/bow.mp4" poster="opening/bow-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="satin" aria-hidden="true"><div class="satin__l"></div><div class="satin__r"></div></div>
     <div class="env" aria-hidden="true">
       <div class="env__bottom"></div>
       <div class="env__flap"></div>
@@ -385,18 +414,26 @@ body{background:var(--bg);color:var(--ink)}
       <line x1="132" y1="11" x2="220" y2="11" stroke="#C48E87" stroke-width=".7" opacity=".6"/>
     </svg>
   </div>
-  <span class="invite-eyebrow rise" style="--d:.45s">— NIKAH INVITATION —</span>
-  <h1 class="invite-names rise" style="--d:.65s">Jasila<span class="amp">&amp;</span>Sufiyan</h1>
-  <p class="invite-date rise" style="--d:.9s"><span>31</span><i></i><span>12</span><i></i><span>2026</span></p>
-  <div class="invite-body rise" style="--d:1.1s">
-    <p><span class="accent">Together with our families,</span> we joyfully invite you to witness and bless our Nikah as we begin this beautiful journey together, in shaa Allah.</p>
-  </div>
-    <div class="invite-verse rise" style="--d:1.3s">
+  <span class="invite-eyebrow rise" style="--d:.45s">— THE NIKAH OF —</span>
+  <h1 class="invite-names rise" style="--d:.65s"><span>Jasila</span><span class="amp">&amp;</span><span>Sufiyan</span></h1>
+  <p class="invite-date rise" style="--d:.95s"><span>31</span><i></i><span>12</span><i></i><span>2026</span></p>
+  <p class="invite-place rise" style="--d:1.1s">Enayat Convention Center · Tirur</p>
+</section>
+
+<!-- INVITATION MESSAGE -->
+<section class="message">
+  <div class="reveal">
+    <div class="section-eyebrow">— NIKAH INVITATION —</div>
+    <div class="invite-body">
+      <p><span class="accent">Together with our families,</span> we joyfully invite you to witness and bless our Nikah as we begin this beautiful journey together, in shaa Allah.</p>
+    </div>
+    <div class="invite-verse">
       <p class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
       <p class="en">“And among His signs is that He created for you spouses from among yourselves, that you may find tranquility in them; and He placed between you affection and mercy.”</p>
       <div class="ref">SURAH AR-RUM · 30:21</div>
     </div>
-  <div class="divider rise" style="--d:1.45s"><span></span><div class="dot"></div><span></span></div>
+    <div class="divider"><span></span><div class="dot"></div><span></span></div>
+  </div>
 </section>
 
 <!-- COUNTDOWN -->
@@ -552,28 +589,40 @@ bgMusic.addEventListener('play',syncMusicBtn);bgMusic.addEventListener('pause',s
 musicBtn.addEventListener('click',function(){if(bgMusic.paused){playMusic();}else{musicWanted=false;bgMusic.pause();}});
 document.addEventListener('visibilitychange',function(){if(document.hidden)bgMusic.pause();else if(musicWanted)bgMusic.play().catch(function(){});});
 
-/* ===== OPENING: the burgundy envelope parts straight onto the invitation ===== */
+/* ===== OPENING: envelope → burgundy satin ribbon unties → the satin parts onto the invitation ===== */
 (function(){
-  var welcome=document.getElementById('welcome');
-  var ENVELOPE_MS=3100,opened=false,tapped=false;
+  var welcome=document.getElementById('welcome'),bow=document.getElementById('bowVideo');
+  var ENVELOPE_MS=3100,BOW_DELAY=900,PART_MS=2000,opened=false,tapped=false,parted=false;
+  function playQuietly(v){try{var p=v.play();if(p&&p.catch)p.catch(function(){});return p;}catch(_){return null;}}
   function revealSite(){
     if(opened)return;opened=true;
-    welcome.classList.add('is-unsealed','is-gone');
+    welcome.classList.add('is-gone');
     document.body.classList.remove('no-scroll');document.body.classList.add('is-open');
     if(bgMusic.paused&&musicWanted)bgMusic.play().catch(function(){});
     musicBtn.classList.add('show');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on');});},{threshold:.1});
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-    setTimeout(function(){var c=document.getElementById('scrollCue');if(window.scrollY<60)c.classList.add('show');},1200);
+    setTimeout(function(){var c=document.getElementById('scrollCue');if(window.scrollY<60)c.classList.add('show');},900);
     setTimeout(function(){welcome.remove();},300);
+  }
+  // the ribbon's last frame is exactly the two satin halves: swap them in and part them at the knot
+  function part(){
+    if(parted)return;parted=true;
+    window.scrollTo(0,0);
+    welcome.classList.add('is-unsealed','is-parting');
+    document.body.classList.add('is-revealing');      // the first page rises in behind the parting satin
+    setTimeout(revealSite,PART_MS);
   }
   function openInvite(){
     if(tapped)return;tapped=true;
-    playMusic();                                   // inside the tap, so phones allow sound
-    window.scrollTo(0,0);
-    document.body.classList.add('is-revealing');   // the first page rises in behind the parting envelope
+    playMusic();                                       // inside the tap, so phones allow sound
     welcome.classList.add('is-unsealing');
-    setTimeout(revealSite,ENVELOPE_MS);
+    bow.addEventListener('ended',part,{once:true});
+    setTimeout(function(){
+      var p=playQuietly(bow);
+      if(p&&p.catch)p.catch(function(){welcome.classList.add('no-video');setTimeout(part,ENVELOPE_MS-BOW_DELAY);});
+    },BOW_DELAY);
+    setTimeout(part,10000);                            // never get stuck on a slow connection
   }
   welcome.addEventListener('pointerup',openInvite);
   welcome.addEventListener('click',openInvite);
@@ -585,7 +634,7 @@ window.addEventListener('scroll',function(){
   document.getElementById('scrollCue').classList.toggle('show',window.scrollY<=60);
 },{passive:true});
 document.getElementById('scrollCue').addEventListener('click',function(){
-  document.querySelector('.countdown').scrollIntoView({behavior:'smooth'});
+  document.querySelector('.message').scrollIntoView({behavior:'smooth'});
 });
 
 /* countdown — Nikah, 31 Dec 2026 (no time given: counts to 12:00 PM IST) */
