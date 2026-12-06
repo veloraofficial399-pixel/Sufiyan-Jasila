@@ -1,7 +1,8 @@
-# Velora demo template N01
+# Sufiyan & Jasila — Nikah Invitation
 
-Sample wedding e-invitation made by [Velora](https://wa.me/917025423395). All names, dates, venues and photos in this demo are fictional.
+Wedding e-invitation for the Nikah of Sufiyan & Jasila, Thursday 31 December 2026, Enayat Convention Center, Tirur.
 
-- Live demo: https://velora-demo-n01.velorain.workers.dev
+- Live: https://sufiyan-jasila.velorain.workers.dev
 - Built with Vite. Run locally: `npm install && npm run dev`
-- Want an invitation like this for your wedding? Message us on WhatsApp: +91 70254 23395
+
+Crafted by [Velora](https://velora-invitations.velorain.workers.dev/templates).
