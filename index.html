@@ -24,9 +24,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png?v=6">
 <link rel="manifest" href="site.webmanifest?v=6">
 <meta name="theme-color" content="#4A0F1A">
+<link rel="preload" as="image" href="image/opening/monogram.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Bodoni+Moda:ital,wght@1,400;1,500&family=Italiana&family=Lora:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;1,400&family=Cinzel:wght@400;500&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Bodoni+Moda:ital,wght@1,400;1,500&family=Italiana&family=Lora:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;1,400&family=Cinzel:wght@400;500&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --mocha:#5E1622;
@@ -70,33 +71,66 @@ a{color:inherit;text-decoration:none}
 @keyframes drift{0%{top:-5%;transform:translateX(0) rotate(0deg)}100%{top:105%;transform:translateX(-45px) rotate(360deg)}}
 @keyframes fadeIn{to{opacity:1}}
 
-/* ============ OPENING — embossed maroon card (client reel) ============ */
+/* ============ OPENING — recreated from the client's reel ============ */
 body.no-scroll{overflow:hidden}
-#opening{position:fixed;inset:0;z-index:1000;background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity 1.3s cubic-bezier(.4,0,.2,1),visibility 1.3s;cursor:pointer;-webkit-user-select:none;user-select:none}
-#opening::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 5px),radial-gradient(ellipse 80% 60% at 50% 45%,rgba(120,34,50,.55),transparent 70%),radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(20,0,6,.55) 100%);pointer-events:none}
+#opening{position:fixed;inset:0;z-index:1000;background:#2A0610;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;transition:opacity 1.3s cubic-bezier(.4,0,.2,1),visibility 1.3s}
+#opening::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 1px,transparent 1px 5px);pointer-events:none}
 #opening.gone{opacity:0;visibility:hidden;pointer-events:none}
-.op-frame{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s ease,transform 1.6s cubic-bezier(.22,.61,.36,1)}
-.op-corner{position:absolute;width:min(62vw,340px);height:auto;opacity:0;animation:opIn 1.6s ease .1s forwards}
-.op-corner.tl{top:-6px;left:-6px}
-.op-corner.tr{top:-6px;right:-6px;transform:scaleX(-1)}
-.op-corner.bl{bottom:-6px;left:-6px;transform:scaleY(-1)}
-.op-corner.br{bottom:-6px;right:-6px;transform:scale(-1,-1)}
-.op-card{position:relative;z-index:2;width:min(70vw,330px);aspect-ratio:.6;max-height:74vh;background:linear-gradient(160deg,#5A1724 0%,#4C1020 55%,#430D1A 100%);border:1px solid rgba(221,175,163,.42);outline:1px solid rgba(221,175,163,.16);outline-offset:5px;box-shadow:0 26px 60px rgba(10,0,3,.55),0 6px 16px rgba(10,0,3,.4),inset 0 1px 0 rgba(255,220,210,.12),inset 0 -2px 8px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 16px;opacity:0;transform:scale(.96);animation:opCard 1.4s cubic-bezier(.22,.61,.36,1) .2s forwards;transition:opacity 1.1s ease,transform 1.6s cubic-bezier(.22,.61,.36,1)}
-.op-card::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .82 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");opacity:.55;mix-blend-mode:soft-light;pointer-events:none}
-.op-bis{font-family:'Scheherazade New',serif;direction:rtl;font-size:15px;color:var(--rose-deep);opacity:0;animation:opIn 1.2s ease .6s forwards;position:absolute;top:22px}
-.op-mono{width:62%;max-width:190px;height:auto;opacity:0;transform:translateY(8px);animation:opRise 1.8s cubic-bezier(.22,.61,.36,1) .55s forwards;overflow:visible}
-.op-names{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.5em;color:var(--rose-mid);margin-top:20px;padding-left:.5em;text-align:center;opacity:0;animation:opIn 1.2s ease 1.5s forwards;white-space:nowrap}
-.op-names i{font-style:normal;color:var(--rose);margin:0 .15em}
-.op-date{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.55em;color:var(--rose);margin-top:9px;padding-left:.55em;opacity:0;animation:opIn 1.2s ease 2s forwards}
-.op-tap{position:absolute;bottom:22px;font-family:'Cinzel',serif;font-size:8px;letter-spacing:.5em;padding-left:.5em;color:var(--rose-deep);opacity:0;animation:opIn 1s ease 2.6s forwards,opPulse 2.6s ease-in-out 3.6s infinite}
-.op-stage{position:relative;z-index:2;transition:opacity 1.1s ease,transform 1.5s cubic-bezier(.22,.61,.36,1)}
-#opening.opening .op-stage{transform:scale(1.12);opacity:0}
-#opening.opening .op-frame{opacity:0;transform:scale(1.08)}
-@keyframes opIn{to{opacity:1}}
-@keyframes opCard{to{opacity:1;transform:none}}
-@keyframes opRise{to{opacity:1;transform:none}}
+.op-box{position:absolute;inset:0}
+.op-sheet{position:absolute;inset:0;background:#2E0610 url("image/opening/frame-tall.webp") center/100% 100% no-repeat;transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.22,.61,.36,1)}
+@media (min-aspect-ratio:1/2){.op-sheet{background-image:url("image/opening/frame.webp")}}
+@media (min-aspect-ratio:5/8){.op-box{left:50%;right:auto;width:56.25vh;transform:translateX(-50%);box-shadow:0 0 80px rgba(0,0,0,.6)}}
+.op-card{position:absolute;left:50%;top:50%;width:64%;height:57%;transform:translate(-50%,-50%);background:#3E0C15;box-shadow:0 18px 40px rgba(8,0,2,.55),0 3px 10px rgba(8,0,2,.45),inset 0 0 40px rgba(20,0,6,.35),inset 0 1px 0 rgba(255,215,205,.08);overflow:hidden;container-type:inline-size}
+.op-card::before{content:'';position:absolute;inset:7px;border:1px solid rgba(214,150,150,.28);pointer-events:none;z-index:3}
+.op-card::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .82 0 0 0 .6 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");opacity:.5;mix-blend-mode:soft-light;pointer-events:none;z-index:2}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;z-index:1;padding:0 7%}
+.op-tap{position:absolute;left:0;right:0;bottom:5.5%;z-index:4;font-family:'Cinzel',serif;font-size:max(7px,2.6cqw);letter-spacing:.55em;padding-left:.55em;color:rgba(226,170,165,.55);text-align:center;opacity:0}
+/* scene 1 — stitched monogram */
+.op-mono{width:80%;height:auto;margin-top:-8%;overflow:visible}
+.md{stroke-dasharray:1 1;stroke-dashoffset:1}
+.md-all{opacity:0}
+.sh{stroke-dasharray:.14 1.2;stroke-dashoffset:.14}
+.op-names{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:max(9px,4.1cqw);letter-spacing:.42em;padding-left:.42em;color:#EBC9C2;margin-top:4%;opacity:0;white-space:nowrap}
+.op-date{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:max(8px,3.3cqw);letter-spacing:.5em;padding-left:.5em;color:rgba(222,168,162,.7);margin-top:2.5%;opacity:0}
+/* scene 2 — the verse, written right to left */
+.op-verse{font-family:'Aref Ruqaa',serif;direction:rtl;font-size:11.2cqw;line-height:1.5;color:#F2D7D0;text-shadow:0 1px 0 rgba(255,235,228,.25),0 2px 6px rgba(10,0,3,.55);clip-path:inset(-20% 0 -20% 100%);white-space:nowrap}
+.op-vtr{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:max(10px,4.6cqw);line-height:1.5;color:#E8C5BE;margin-top:6%;opacity:0}
+.op-vref{font-family:'Cinzel',serif;font-size:max(7px,2.5cqw);letter-spacing:.4em;padding-left:.4em;color:rgba(222,168,162,.7);margin-top:4%;opacity:0}
+/* scene 3 — names, date, dua */
+.op-bis{font-family:'Scheherazade New',serif;direction:rtl;font-size:max(12px,5.4cqw);color:#E9C6BF;position:absolute;top:10%;left:0;right:0;opacity:0}
+.op-nm{width:90%;height:auto;margin-top:2%;-webkit-mask-image:linear-gradient(115deg,#000 40%,transparent 60%);mask-image:linear-gradient(115deg,#000 40%,transparent 60%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.op-date3{margin-top:5%;color:rgba(232,186,178,.85)}
+.op-dua{font-family:'Scheherazade New',serif;direction:rtl;font-size:max(12px,5.2cqw);line-height:1.75;color:#E9C6BF;margin-top:6%;opacity:0}
+/* timeline (starts once the art has loaded) */
+#opening.play .op-sheet{animation:opIn 1.2s ease both}
+#opening.play .op-card{animation:opIn 1.4s ease .2s both}
+#opening.play .sc1{animation:scIO 7.4s linear 0s both}
+#opening.play .md-s{animation:mdDraw 1.25s cubic-bezier(.45,.05,.55,.95) .8s forwards}
+#opening.play .md-j1{animation:mdDraw .45s ease-in-out 2s forwards}
+#opening.play .md-j2{animation:mdDraw .85s cubic-bezier(.45,.05,.55,.95) 2.35s forwards}
+#opening.play .md-all{animation:opIn .9s ease 3s forwards}
+#opening.play .sh{animation:shine 1.9s ease-in-out 4.4s forwards}
+#opening.play .op-names{animation:opIn 1.3s ease 3.3s forwards}
+#opening.play .op-date{animation:opIn 1.3s ease 4.3s forwards}
+#opening.play .sc2{animation:scIO 5.4s linear 7.4s both}
+#opening.play .op-verse{animation:wipeRTL 2s cubic-bezier(.4,0,.3,1) 7.9s forwards}
+#opening.play .op-vtr{animation:opIn 1.2s ease 10s forwards}
+#opening.play .op-vref{animation:opIn 1.2s ease 10.5s forwards}
+#opening.play .sc3{animation:opIn .1s linear 12.9s both}
+#opening.play .op-bis{animation:opIn 1.3s ease 13s forwards}
+#opening.play .op-nm{animation:wipeLTR 2.4s cubic-bezier(.4,0,.3,1) 13.8s forwards}
+#opening.play .op-date3{animation:opIn 1.2s ease 16s forwards}
+#opening.play .op-dua{animation:opIn 1.3s ease 16.7s forwards}
+#opening.play .op-tap{animation:opIn 1s ease 2.6s forwards,opPulse 2.8s ease-in-out 3.6s infinite}
+#opening.opening .op-card{transition:opacity 1.1s ease,transform 1.5s cubic-bezier(.22,.61,.36,1);opacity:0!important;transform:translate(-50%,-50%) scale(1.1)!important;animation:none}
+#opening.opening .op-sheet{opacity:0}
+@keyframes opIn{from{opacity:0}to{opacity:1}}
+@keyframes scIO{0%{opacity:1}90%{opacity:1}100%{opacity:0}}
+@keyframes mdDraw{to{stroke-dashoffset:0}}
+@keyframes shine{to{stroke-dashoffset:-1.2}}
+@keyframes wipeRTL{to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes wipeLTR{to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes opPulse{0%,100%{opacity:1}50%{opacity:.35}}
-
 
 #main{display:none}
 #main.show{display:block}
@@ -342,30 +376,56 @@ body{background:var(--bg);color:var(--ink)}
         <use href="#flw" transform="translate(14 370) scale(.6)"/>
       </g>
     </symbol>
-    <symbol id="mono" viewBox="0 0 220 210">
-      <g font-family="'Parisienne',cursive" font-size="150">
-        <g filter="url(#emb)" fill="#7A2434" stroke="#3A0912" stroke-width=".5"><text x="84" y="138" text-anchor="middle">S</text><text x="142" y="170" text-anchor="middle">J</text></g>
-        <g fill="none" stroke="#E2A79F" stroke-width=".7" opacity=".4"><text x="84" y="138" text-anchor="middle">S</text><text x="142" y="170" text-anchor="middle">J</text></g>
-      </g>
-    </symbol>
   </defs>
 </svg>
 
-<!-- OPENING (embossed maroon card, from the client's reel) -->
+<!-- OPENING (recreated from the client's reel: jewelled embossed frame, stitched monogram, verse, names) -->
 <div id="opening" role="button" tabindex="0" aria-label="Open invitation">
-  <div class="op-frame" aria-hidden="true">
-    <svg class="op-corner tl" viewBox="0 0 300 420"><use href="#sprig"/></svg>
-    <svg class="op-corner tr" viewBox="0 0 300 420"><use href="#sprig"/></svg>
-    <svg class="op-corner bl" viewBox="0 0 300 420"><use href="#sprig"/></svg>
-    <svg class="op-corner br" viewBox="0 0 300 420"><use href="#sprig"/></svg>
-  </div>
-  <div class="op-stage"><div class="op-card">
-    <div class="op-bis">بِسْمِ ٱللَّٰهِ</div>
-    <svg class="op-mono" viewBox="0 0 220 210" aria-hidden="true"><use href="#mono"/></svg>
-    <div class="op-names">SUFIYAN <i>·</i> JASILA</div>
-    <div class="op-date">31 · 12 · 2026</div>
+  <div class="op-box">
+  <div class="op-sheet" aria-hidden="true"></div>
+  <div class="op-card">
+    <div class="sc sc1">
+      <svg class="op-mono" viewBox="0 0 640 640" aria-label="S J monogram">
+        <defs>
+          <filter id="mdBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="shBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="12"/></filter>
+          <filter id="brighten"><feComponentTransfer><feFuncR type="linear" slope="2.1"/><feFuncG type="linear" slope="2.1"/><feFuncB type="linear" slope="2.1"/></feComponentTransfer></filter>
+          <radialGradient id="mdRad" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <mask id="mdMask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640">
+            <g filter="url(#mdBlur)" fill="none" stroke="#fff" stroke-width="74" stroke-linecap="round" stroke-linejoin="round">
+              <path class="md md-s" pathLength="1" d="M348 128C380 120 388 86 356 66 322 46 258 54 226 86 198 112 198 146 226 174 258 206 316 232 344 270 372 308 368 374 326 402 286 428 198 424 148 404 108 386 98 330 124 290 150 256 202 244 240 270"/>
+              <path class="md md-j1" pathLength="1" d="M366 210C420 180 486 160 546 154 514 176 494 180 476 198"/>
+              <path class="md md-j2" pathLength="1" d="M476 198C452 250 432 330 414 402 400 462 384 520 350 552 318 580 262 570 246 530 236 494 262 456 302 446"/>
+            </g>
+            <rect class="md-all" width="640" height="640" fill="url(#mdRad)"/>
+          </mask>
+          <mask id="shMask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640">
+            <g filter="url(#shBlur)" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round">
+              <path class="sh" pathLength="1" d="M348 128C380 120 388 86 356 66 322 46 258 54 226 86 198 112 198 146 226 174 258 206 316 232 344 270 372 308 368 374 326 402 286 428 198 424 148 404 108 386 98 330 124 290 150 256 202 244 240 270"/>
+              <path class="sh" pathLength="1" d="M366 210C420 180 486 160 546 154 514 176 494 180 476 198 452 250 432 330 414 402 400 462 384 520 350 552 318 580 262 570 246 530 236 494 262 456 302 446"/>
+            </g>
+          </mask>
+        </defs>
+        <image href="image/opening/monogram.webp" width="640" height="640" mask="url(#mdMask)"/>
+        <g mask="url(#shMask)" opacity=".55"><image href="image/opening/monogram.webp" width="640" height="640" filter="url(#brighten)"/></g>
+      </svg>
+      <div class="op-names">SUFIYAN . JASILA</div>
+      <div class="op-date">31 . 12 . 2026</div>
+    </div>
+    <div class="sc sc2">
+      <div class="op-verse">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
+      <div class="op-vtr">“And He placed between you<br>affection and mercy.”</div>
+      <div class="op-vref">SURAH AR-RUM · 30:21</div>
+    </div>
+    <div class="sc sc3">
+      <div class="op-bis">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <img class="op-nm" src="image/opening/names.webp" alt="Sufiyan &amp; Jasila" width="700" height="658" decoding="async">
+      <div class="op-date op-date3">31 . 12 . 2026</div>
+      <div class="op-dua">بَارَكَ ٱللَّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
+    </div>
     <div class="op-tap">TAP TO OPEN</div>
-  </div></div>
+  </div>
+  </div>
 </div>
 
 <div id="main">
@@ -581,6 +641,16 @@ function openInvitation(){
     setTimeout(function(){var c=document.getElementById('scrollCue');if(window.scrollY<60)c.classList.add('show');},1200);
   },1250);
 }
+/* Start the reel-style opening once its art has loaded (or after 2.5s at most) */
+(function(){
+  var op=document.getElementById('opening'),started=false;
+  function go(){if(started)return;started=true;op.classList.add('play');}
+  var tall=window.matchMedia('(max-aspect-ratio:1/2)').matches;
+  var srcs=['image/opening/monogram.webp',tall?'image/opening/frame-tall.webp':'image/opening/frame.webp','image/opening/names.webp'];
+  var left=srcs.length;
+  srcs.forEach(function(u){var i=new Image();i.onload=i.onerror=function(){if(--left===0){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);}};i.src=u;});
+  setTimeout(go,2500);
+})();
 document.getElementById('opening').addEventListener('click',openInvitation);
 document.getElementById('opening').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation();}});
 
