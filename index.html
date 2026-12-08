@@ -4,19 +4,23 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <title>Jasila &amp; Sufiyan — Nikah Invitation</title>
-<meta name="description" content="Nikah of Jasila &amp; Sufiyan · Thursday, 31 December 2026 · Enayat Convention Center, Tirur"/>
+<meta name="description" content="Nikah of Jasila &amp; Sufiyan · Thursday, 31 December 2026 · 11:00 AM · Enayat Convention Center, Tirur"/>
 <meta property="og:title" content="Jasila &amp; Sufiyan | Nikah Invitation">
-<meta property="og:description" content="Thursday, 31 December 2026 · Enayat Convention Center, Tirur — You are lovingly invited.">
+<meta property="og:description" content="Thursday, 31 December 2026 · 11:00 AM · Enayat Convention Center, Tirur">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Velora Invitations">
 <meta property="og:url" content="https://sufiyan-jasila.velorain.workers.dev/">
-<link rel="canonical" href="https://sufiyan-jasila.velorain.workers.dev/">
-<meta property="og:image" content="https://sufiyan-jasila.velorain.workers.dev/image/og-image.png?v=6">
-<meta property="og:image:width" content="192">
-<meta property="og:image:height" content="192">
-<meta property="og:image:alt" content="J &amp; S monogram">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sufiyan-jasila.velorain.workers.dev/og-image.jpg">
+<meta property="og:image:secure_url" content="https://sufiyan-jasila.velorain.workers.dev/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jasila and Sufiyan, Nikah on 31 December 2026 at 11:00 AM">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jasila &amp; Sufiyan | Nikah Invitation">
-<meta name="twitter:image" content="https://sufiyan-jasila.velorain.workers.dev/image/og-image.png?v=6">
+<meta name="twitter:description" content="Thursday, 31 December 2026 · 11:00 AM · Enayat Convention Center, Tirur">
+<meta name="twitter:image" content="https://sufiyan-jasila.velorain.workers.dev/og-image.jpg">
+<link rel="canonical" href="https://sufiyan-jasila.velorain.workers.dev/">
 <link rel="icon" href="favicon.ico?v=6" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32.png?v=6">
 <link rel="icon" type="image/png" sizes="48x48" href="image/favicon-48.png?v=6">
@@ -159,7 +163,7 @@ body.is-revealing .invite .rise{animation:riseIn 1.4s cubic-bezier(.22,.61,.36,1
 .invite-eyebrow{font-family:'Cinzel',serif;letter-spacing:.42em;font-size:9px;color:var(--rose-deep);display:block;margin:0;padding-left:.42em}
 .invite-names{font-family:'Italiana',serif;font-weight:400;font-size:clamp(58px,16.5vw,104px);line-height:.98;color:var(--ink);margin:clamp(18px,3.4svh,30px) 0 clamp(22px,4svh,36px);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
 .invite-date{display:inline-flex;align-items:center;gap:14px;font-family:'Cinzel',serif;font-weight:500;font-size:13px;letter-spacing:.32em;color:#EED3AA;margin:0 0 12px;padding-left:.32em}
-.invite-place{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink-soft);margin:0}
+.invite-place{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink-soft);line-height:1.8;margin:0}
 .invite-date i{width:4px;height:4px;border-radius:50%;background:var(--rose-deep);display:block}
 .invite-names .amp{color:var(--rose-deep);font-family:'Playfair Display',serif;font-style:italic;font-size:.4em;display:block;line-height:1;margin:.12em 0 .1em}
 .message{padding:84px 28px 70px;text-align:center}
@@ -318,6 +322,8 @@ body{background:var(--bg);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* old-style digits made 11:00 read like II:oo */
+.invite-place,.cd-note,.row-sub{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body class="no-scroll">
@@ -418,7 +424,7 @@ body{background:var(--bg);color:var(--ink)}
   <span class="invite-eyebrow rise" style="--d:.45s">— THE NIKAH OF —</span>
   <h1 class="invite-names rise" style="--d:.65s"><span>Jasila</span><span class="amp">&amp;</span><span>Sufiyan</span></h1>
   <p class="invite-date rise" style="--d:.95s"><span>31</span><i></i><span>12</span><i></i><span>2026</span></p>
-  <p class="invite-place rise" style="--d:1.1s">Enayat Convention Center · Tirur</p>
+  <p class="invite-place rise" style="--d:1.1s">at 11:00 AM<br>Enayat Convention Center · Tirur</p>
 </section>
 
 <!-- INVITATION MESSAGE -->
@@ -448,7 +454,7 @@ body{background:var(--bg);color:var(--ink)}
       <div class="cd-box"><b id="cd-m">00</b><small>MINS</small></div>
       <div class="cd-box"><b id="cd-s">00</b><small>SECS</small></div>
     </div>
-    <p class="cd-note" id="cd-note">Thursday, 31 December 2026</p>
+    <p class="cd-note" id="cd-note">Thursday, 31 December 2026 · 11:00 AM</p>
   </div>
 </section>
 
@@ -464,7 +470,7 @@ body{background:var(--bg);color:var(--ink)}
       <div class="event-head"><div class="event-num">✦</div><div class="event-title">NIKAH</div></div>
       <div class="event-row">
         <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-        <div class="row-body"><div class="row-label">DATE</div><div class="row-value">Thursday, 31 December 2026</div></div>
+        <div class="row-body"><div class="row-label">DATE &amp; TIME</div><div class="row-value">Thursday, 31 December 2026</div><div class="row-sub">11:00 AM</div></div>
       </div>
       <div class="event-row">
         <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
@@ -472,7 +478,7 @@ body{background:var(--bg);color:var(--ink)}
       </div>
       <div class="event-actions">
         <a class="btn btn-primary" href="https://maps.app.goo.gl/ZZsgdYUPW71YiQRPA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>DIRECTIONS</a>
-        <button class="btn btn-ghost" type="button" onclick="addToCal('Nikah — Jasila & Sufiyan','20261231','20270101','Enayat Convention Center, Shahabas Road, Arikkanchira, Tirur, Kerala 676502')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>CALENDAR</button>
+        <button class="btn btn-ghost" type="button" onclick="addToCal('Nikah — Jasila & Sufiyan','20261231T110000','20261231T130000','Enayat Convention Center, Shahabas Road, Arikkanchira, Tirur, Kerala 676502')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>CALENDAR</button>
       </div>
     </div>
   </div>
@@ -638,9 +644,9 @@ document.getElementById('scrollCue').addEventListener('click',function(){
   document.querySelector('.message').scrollIntoView({behavior:'smooth'});
 });
 
-/* countdown — Nikah, 31 Dec 2026 (no time given: counts to 12:00 PM IST) */
+/* countdown — Nikah, 31 Dec 2026, 11:00 AM IST */
 (function(){
-  var target=new Date('2026-12-31T12:00:00+05:30').getTime();
+  var target=new Date('2026-12-31T11:00:00+05:30').getTime();
   function pad(n){return n<10?'0'+n:''+n;}
   function tick(){
     var diff=target-Date.now();
